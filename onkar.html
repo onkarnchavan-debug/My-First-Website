@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TrendCart – Online Shopping</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+body {
+    margin: 0;
+    background: #f4f6f8;
+}
+
+/* Header */
+header {
+    background: #111827;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+header h1 {
+    margin: 0;
+}
+header span {
+    cursor: pointer;
+}
+
+/* Layout */
+.container {
+    display: grid;
+    grid-template-columns: 3fr;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Products */
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+.product {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    text-align: center;
+}
+.product img {
+    width: 200;
+    height: 200px;
+    object-fit: cover;
+}
+.product h3 {
+    margin: 10px 0;
+}
+.product button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.product button:hover {
+    background: #1d4ed8;
+}
+
+/* Cart */
+.cart {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.cart h2 {
+    text-align: center;
+}
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    margin: 8px 0;
+}
+.cart button {
+    background: red;
+    border: none;
+    color: white;
+    padding: 3px 6px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+.total {
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+/* Checkout */
+.checkout {
+    margin-top: 15px;
+}
+.checkout input {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0;
+}
+.checkout button {
+    width: 100%;
+    padding: 10px;
+    background: #16a34a;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+.checkout button:hover {
+    background: #15803d;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #111827;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>🛒 TrendCart</h1>
+    <span>Cart Items: <b id="count">0</b></span>
+</header>
+
+<div class="container">
+
+    <!-- Products -->
+    <div class="products">
+        <div class="product">
+            <img src="https://m.media-amazon.com/images/I/41zCnkvhQ6L._SY300_SX300_QL70_FMwebp_.jpg" >
+            <h3>Smartphone</h3>
+            <p>₹15000</p>
+            <button onclick="addItem('Smartphone',15000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://cdn.lotuselectronics.com/webpimages/438201IM.webp">
+            <h3>Headphones</h3>
+            <p>₹2500</p>
+            <button onclick="addItem('Headphones',2500)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://m.media-amazon.com/images/I/71jeGkNKMeL._SL1500_.jpg">
+            <h3>Laptop</h3>
+            <p>₹45000</p>
+            <button onclick="addItem('Laptop',45000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://m.media-amazon.com/images/I/41u4-v-BdNL._SY300_SX300_QL70_FMwebp_.jpg">
+            <h3>Smart Watch</h3>
+            <p>₹3000</p>
+            <button onclick="addItem('Smart Watch',3000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://m.media-amazon.com/images/I/51IHnRcYK0L._SY300_SX300_QL70_FMwebp_.jpg">
+            <h3>TV</h3>
+            <p>₹33,000</p>
+            <button onclick="addItem('Smart Watch',3000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://m.media-amazon.com/images/I/71OS1KHe2AL._SX679_.jpg">
+            <h3>Home theatre</h3>
+            <p>₹5,700</p>
+            <button onclick="addItem('Smart Watch',3000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://m.media-amazon.com/images/I/51dubLCsZrL._SY741_.jpg" >
+            <h3>Men shirt</h3>
+            <p>299</p>
+            <button onclick="addItem('Smartphone',15000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://m.media-amazon.com/images/I/61SB14qT0EL._AC_UL480_FMwebp_QL65_.jpg" >
+            <h3>Men shirt</h3>
+            <p>458</p>
+            <button onclick="addItem('Smartphone',15000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://m.media-amazon.com/images/I/41tGbsN3b8L._AC_UL480_FMwebp_QL65_.jpg" >
+            <h3>Denim jacket</h3>
+            <p>750</p>
+            <button onclick="addItem('Smartphone',15000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://m.media-amazon.com/images/I/61dFcpPdJkL._SY879_.jpg" >
+            <h3>Men jeans</h3>
+            <p>449</p>
+            <button onclick="addItem('Smartphone',15000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://m.media-amazon.com/images/I/61fRKm5aNnL._AC_UL480_FMwebp_QL65_.jpg" >
+            <h3>Men jeans</h3>
+            <p>679</p>
+            <button onclick="addItem('Smartphone',15000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://m.media-amazon.com/images/I/51c62lN46RL._AC_UL480_FMwebp_QL65_.jpg" >
+            <h3>Men jeans</h3>
+            <p>624</p>
+            <button onclick="addItem('Smartphone',15000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://m.media-amazon.com/images/I/71Xi2VorzxL._SY741_.jpg" >
+            <h3>Men kurta</h3>
+            <p>395</p>
+            <button onclick="addItem('Smartphone',15000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://m.media-amazon.com/images/I/61arQiCgMeL._AC_UL480_FMwebp_QL65_.jpg" >
+            <h3>Men kurta</h3>
+            <p>495</p>
+            <button onclick="addItem('Smartphone',15000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://m.media-amazon.com/images/I/71CpL0FftCL._AC_UL480_FMwebp_QL65_.jpg" >
+            <h3>Men kurta</h3>
+            <p>495</p>
+            <button onclick="addItem('Smartphone',15000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://m.media-amazon.com/images/I/518sH9lm5OL._SY741_.jpg" >
+            <h3>Women kurta</h3>
+            <p>457</p>
+            <button onclick="addItem('Smartphone',15000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://m.media-amazon.com/images/I/71E0thPsPMS._SX569_.jpg" >
+            <h3>Women kurta</h3>
+            <p>414</p>
+            <button onclick="addItem('Smartphone',15000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://m.media-amazon.com/images/I/71tFCLZMqDL._AC_UL480_FMwebp_QL65_.jpg" >
+            <h3>Women kurta</h3>
+            <p>399</p>
+            <button onclick="addItem('Smartphone',15000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://m.media-amazon.com/images/I/41I4qSMvsGL._AC_UL480_FMwebp_QL65_.jpg" >
+            <h3>HotStyle Sneaker</h3>
+            <p>3,330</p>
+            <button onclick="addItem('Smartphone',15000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://m.media-amazon.com/images/I/61WBO+GmHnL._AC_UL480_FMwebp_QL65_.jpg" >
+            <h3>Sneaker</h3>
+            <p>2,430</p>
+            <button onclick="addItem('Smartphone',15000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://www.campusshoes.com/cdn/shop/products/RAISE_WHT_f1a5a2ec-8a23-4795-a796-0da7455dc57a.jpg?v=1757593683">
+            <h3>Shoetopia</h3>
+            <p>1,630</p>
+            <button onclick="addItem('Smartphone',15000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://img.tatacliq.com/images/i20//437Wx649H/MP000000023924813_437Wx649H_202410011717381.jpeg " >
+            <h3>Reebok</h3>
+            <p>1,659</p>
+            <button onclick="addItem('Smartphone',15000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://m.media-amazon.com/images/I/51KxqBORi6L._SY695_.jpg" >
+            <h3>Centrino</h3>
+            <p>749</p>
+            <button onclick="addItem('Smartphone',15000)">Add to Cart</button>
+        </div>
+
+        <div class="product">
+            <img src="https://m.media-amazon.com/images/I/71fonV-GXnL._AC_UL480_FMwebp_QL65_.jpg" >
+            <h3>WALKAROO</h3>
+            <p>359</p>
+            <button onclick="addItem('Smartphone',15000)">Add to Cart</button>
+        </div>
+
+    </div>
+        <br>
+    <!-- Cart -->
+    <div class="cart">
+        <h1>🧾 Cart</h1>
+        <div id="cartItems"></div>
+        <div class="total">Total: ₹<span id="total">0</span></div>
+
+        <div class="checkout">
+            <h3>Checkout</h3>
+            <input type="text" placeholder="Name">
+            <input type="text" placeholder="Address">
+            <input type="text" placeholder="Mobile Number">
+            <button onclick="checkout()">Place Order</button>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    © 2025 EasyShop | Online Shopping Website
+</footer>
+
+<script>
+let cart = [];
+let total = 0;
+
+function addItem(name, price) {
+    cart.push({name, price});
+    total += price;
+    updateCart();
+}
+
+function removeItem(index) {
+    total -= cart[index].price;
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function updateCart() {
+    document.getElementById("cartItems").innerHTML = "";
+    cart.forEach((item, i) => {
+        document.getElementById("cartItems").innerHTML += 
+        `<div class="cart-item">
+            ${item.name} - ₹${item.price}
+            <button onclick="removeItem(${i})">X</button>
+        </div>`;
+    });
+    document.getElementById("total").innerText = total;
+    document.getElementById("count").innerText = cart.length;
+}
+
+function checkout() {
+    if(cart.length === 0) {
+        alert("Cart is empty!");
+    } else {
+        alert("Order placed successfully!");
+        cart = [];
+        total = 0;
+        updateCart();
+    }
+}
+</script>
+
+</body>
+</html>
